@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://\\1.slack.com/messages/\\2?skip_today=1&\\3"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://([a-z0-9.-]+)\\.slack\\.com/archives/([^?]*)\\??(.*)$",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

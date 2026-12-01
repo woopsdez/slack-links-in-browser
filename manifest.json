@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Slack リンクをブラウザで開く",
+  "version": "1.0.0",
+  "description": "slack.com/archives/... のリンクを、デスクトップアプリを呼ぶ中継ページを読み込む前に、Slack 自身の「このリンクをブラウザで開く」と同じ URL へ書き換える。",
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://*.slack.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "archives_to_messages", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "js": ["redirect.js"],
+      "matches": ["https://*.slack.com/archives/*"],
+      "run_at": "document_start"
+    }
+  ]
+}
