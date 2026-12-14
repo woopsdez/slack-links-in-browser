@@ -2,11 +2,14 @@
 
 `https://<workspace>.slack.com/archives/...` のリンクを、デスクトップアプリを呼ぶ中継ページ（「Slack を立ち上げています…」）を読み込む前に、Slack 自身の「このリンクをブラウザで開く」と同じ URL（`/messages/...?skip_today=1`）へ書き換える。Claude Code やブラウザで Slack のリンクを踏んだとき、Slack アプリに飛ばされず、そのタブでメッセージが開く。
 
+`https://slack.com/shortcuts/...`（ワークフローを起動するリンク）も、中継ページの「このリンクをブラウザで開く」先（`https://app.slack.com/client/.../workflows/...`）で開く。
+
 ## 仕組み
 
 - `rules.json` … declarativeNetRequest でメインフレームの `/archives/` を `/messages/` にリダイレクトする（ページ読み込み前に効く）
 - `redirect.js` … ルールが効かず中継ページが読み込まれたときの保険。`document_start` で読み込みを止めて同じ URL へ移る
-- 権限は `https://*.slack.com/*` だけ。ページの中身は読まない
+- `shortcuts.js` … `/shortcuts/` の中継ページを `document_start` で止め、同じページを取り直して「ブラウザで開く」先の URL を取り出し、そこへ移る。取り出せなかったときは1回だけ普通に読み込み直す
+- 権限は `https://*.slack.com/*` だけ。`shortcuts.js` が読むのは中継ページの HTML の中の URL だけ
 
 ## インストール（新しい Mac）
 
